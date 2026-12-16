@@ -1,0 +1,3 @@
+import {Router} from 'express';import {protect} from '../middleware/auth.js';import * as c from '../controllers/shopController.js';const cart=Router();cart.use(protect);cart.get('/',c.getCart);cart.post('/',c.addCart);cart.patch('/:itemId',c.updateCart);cart.delete('/:itemId',c.removeCart);cart.delete('/',c.clearCart);
+const orders=Router();orders.use(protect);orders.post('/',c.createOrder);orders.get('/',c.myOrders);orders.get('/:id',c.orderDetail);orders.patch('/:id/cancel',c.cancelOrder);
+const addresses=Router();addresses.use(protect);addresses.get('/',c.addresses);addresses.post('/',c.addAddress);addresses.delete('/:id',c.deleteAddress);export {cart,orders,addresses};
