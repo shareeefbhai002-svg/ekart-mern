@@ -1,6 +1,16 @@
+
+import dns from 'node:dns';
 import mongoose from 'mongoose';
+
+// Use Google DNS
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
 export default async function connectDB() {
-  if (!process.env.MONGO_URI) throw new Error('MONGO_URI is missing');
+  if (!process.env.MONGO_URI) {
+    throw new Error('MONGO_URI is missing');
+  }
+
   await mongoose.connect(process.env.MONGO_URI);
+
   console.log('MongoDB connected');
 }
